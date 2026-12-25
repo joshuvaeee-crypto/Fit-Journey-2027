@@ -11,171 +11,94 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Fit Journey 2027</title>
 <style>
-:root{--bg:#0b100d;--panel:#151e18;--panel2:#1c2920;--text:#f3f7f1;--muted:#aab8ac;--lime:#b7e36a;--line:#2a392e;--orange:#f3bd75}
+:root{--bg:#0b100d;--panel:#151e18;--panel2:#1c2920;--text:#f3f7f1;--muted:#aab8ac;--lime:#b7e36a;--line:#2a392e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
 header{padding:26px 20px 18px;background:linear-gradient(135deg,#17271a,#101810 70%);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:800}
-h1{font-size:30px;margin:7px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
-p{color:var(--muted);margin:6px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
-.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}
-.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:#0d140f;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:22px;font-weight:700}
-nav button.active{background:var(--lime);color:#172014;border-color:var(--lime)}
-main{max-width:760px;margin:auto;padding:16px 14px 50px}.tab{display:none}.tab.active{display:block}
-.section{margin-bottom:15px}.muted{color:var(--muted)}.tag{display:inline-block;color:var(--lime);font-size:12px;font-weight:700;background:#263524;padding:4px 8px;border-radius:20px;margin:3px 4px 3px 0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
-.exercise label{display:flex;gap:10px;align-items:flex-start}.exercise input{accent-color:var(--lime);width:19px;height:19px;margin-top:3px}
-.small{font-size:13px;color:var(--muted)}button,.btn{cursor:pointer}.action{background:var(--lime);color:#182116;border:0;border-radius:11px;padding:10px 14px;font-weight:800}
-.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-input[type="number"],input[type="time"],input[type="date"],select,textarea{width:100%;background:#0e1711;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:10px;font:inherit}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
-.meal{border-left:3px solid var(--lime);padding:8px 12px;margin:9px 0;background:#111a14;border-radius:0 10px 10px 0}
-.meal b{display:block}.checkline{display:flex;align-items:center;gap:9px;margin:10px 0}.checkline input{width:18px;height:18px;accent-color:var(--lime)}
-.progress{height:9px;background:#29352d;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--lime);width:0}
-.notice{background:#292317;border:1px solid #5a4729;color:#f5d8a9;padding:12px;border-radius:12px;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(min-width:600px){main{padding-top:22px}.stats{max-width:540px}}
+.eyebrow{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:800}h1{font-size:30px;margin:7px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);margin:6px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:#0d140f;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:22px;font-weight:700}nav button.active{background:var(--lime);color:#172014;border-color:var(--lime)}
+main{max-width:760px;margin:auto;padding:16px 14px 50px}.tab{display:none}.tab.active{display:block}.section{margin-bottom:15px}.muted{color:var(--muted)}.tag{display:inline-block;color:var(--lime);font-size:12px;font-weight:700;background:#263524;padding:4px 8px;border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise label{display:flex;gap:10px;align-items:flex-start}.exercise input{accent-color:var(--lime);width:19px;height:19px;margin-top:3px}.small{font-size:13px;color:var(--muted)}
+button{cursor:pointer}.action{background:var(--lime);color:#182116;border:0;border-radius:11px;padding:10px 14px;font-weight:800}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=number],input[type=time],input[type=date],input[type=text],select,textarea{width:100%;background:#0e1711;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:10px;font:inherit}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.meal{border-left:3px solid var(--lime);padding:8px 12px;margin:9px 0;background:#111a14;border-radius:0 10px 10px 0}.meal b{display:block}.checkline{display:flex;align-items:center;gap:9px;margin:10px 0}.checkline input{width:18px;height:18px;accent-color:var(--lime)}
+.progress{height:9px;background:#29352d;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--lime);width:0}.notice{background:#292317;border:1px solid #5a4729;color:#f5d8a9;padding:12px;border-radius:12px;font-size:13px}
+.nutrition-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.nutri{background:#0e1711;border:1px solid var(--line);border-radius:12px;padding:10px}.nutri b{display:block;font-size:20px;color:var(--lime)}.nutri span{font-size:12px;color:var(--muted)}.food-entry{padding:10px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(min-width:600px){main{padding-top:22px}.stats{max-width:540px}.nutrition-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<div class="eyebrow">YOUR PERSONAL TRAINING COMPANION</div>
-<h1>Fit Journey <span style="color:var(--lime)">2027</span></h1>
-<p>Build strength, eat consistently, sleep well and track your progress.</p>
-<div class="stats">
-<div class="stat"><b>61 kg</b><span>Starting weight</span></div>
-<div class="stat"><b>70 kg</b><span>Goal weight</span></div>
-<div class="stat"><b>4 days</b><span>Weekly training</span></div>
-</div>
-</header>
-<nav>
-<button class="active" data-tab="workout">Workout</button>
-<button data-tab="food">Food plan</button>
-<button data-tab="sleep">Sleep</button>
-<button data-tab="progress">Progress</button>
-</nav>
+<header><div class="eyebrow">YOUR PERSONAL TRAINING COMPANION</div><h1>Fit Journey <span style="color:var(--lime)">2027</span></h1><p>Build strength, eat consistently, sleep well and track your progress.</p>
+<div class="stats"><div class="stat"><b>61 kg</b><span>Starting weight</span></div><div class="stat"><b>70 kg</b><span>Goal weight</span></div><div class="stat"><b>4 days</b><span>Weekly training</span></div></div></header>
+<nav><button class="active" data-tab="workout">Workout</button><button data-tab="food">Nutrition</button><button data-tab="sleep">Sleep</button><button data-tab="progress">Progress</button></nav>
 <main>
 <section id="workout" class="tab active">
-<div class="card section">
-<div class="row"><h2 id="dayTitle">Today's workout</h2><span class="tag" id="dayTag">Training day</span></div>
-<p id="dayIntro">Complete the warm-up, workout and cool-down in order.</p>
-<div class="row" style="margin-top:12px"><span class="small">Workout completion</span><b id="workoutCount">0 / 0</b></div>
-<div class="progress"><span id="workoutBar"></span></div>
-</div>
+<div class="card section"><div class="row"><h2 id="dayTitle">Today's workout</h2><span class="tag" id="dayTag"></span></div><p id="dayIntro"></p><div class="row"><span class="small">Workout completion</span><b id="workoutCount">0 / 0</b></div><div class="progress"><span id="workoutBar"></span></div></div>
 <div class="card section"><h3>1. Warm-up · 8–10 minutes</h3>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Brisk walk or march</b><div class="small">3–5 minutes, easy pace.</div></span></label></div>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Arm circles and shoulder rolls</b><div class="small">30 seconds each, controlled.</div></span></label></div>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Hip hinges and bodyweight squats</b><div class="small">8–10 gentle repetitions each.</div></span></label></div>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Warm-up sets</b><div class="small">1–2 lighter sets before your first main lift.</div></span></label></div>
-</div>
-<div class="card section"><h3>2. Main workout</h3><div id="exerciseList"></div><p class="small">Choose a load that lets you finish with about 2–3 good repetitions still possible. Rest 60–120 seconds between sets. Stop if you feel sharp pain.</p></div>
-<div class="card section"><h3>3. Cool-down · 5–8 minutes</h3>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Slow walk and relaxed breathing</b><div class="small">2 minutes.</div></span></label></div>
-<div class="exercise"><label><input type="checkbox" class="task"><span><b>Gentle stretches for trained muscles</b><div class="small">15–30 seconds each; no bouncing or forcing.</div></span></label></div>
-</div>
-<div class="row"><button class="secondary" id="resetWorkout">Reset checklist</button><button class="action" id="finishWorkout">Finish today's session</button></div>
+<div class="exercise"><label><input type="checkbox" class="task"><span><b>Brisk walk or march</b><div class="small">3–5 minutes.</div></span></label></div>
+<div class="exercise"><label><input type="checkbox" class="task"><span><b>Arm circles and shoulder rolls</b><div class="small">30 seconds each.</div></span></label></div>
+<div class="exercise"><label><input type="checkbox" class="task"><span><b>Hip hinges and bodyweight squats</b><div class="small">8–10 gentle repetitions.</div></span></label></div>
+<div class="exercise"><label><input type="checkbox" class="task"><span><b>Warm-up sets</b><div class="small">1–2 lighter sets before your first lift.</div></span></label></div></div>
+<div class="card section"><h3>2. Main workout</h3><div id="exerciseList"></div><p class="small">Keep 2–3 good repetitions in reserve. Rest 60–120 seconds. Stop if you feel sharp pain.</p></div>
+<div class="card section"><h3>3. Cool-down · 5–8 minutes</h3><div class="exercise"><label><input type="checkbox" class="task"><span><b>Slow walk and relaxed breathing</b><div class="small">2 minutes.</div></span></label></div><div class="exercise"><label><input type="checkbox" class="task"><span><b>Gentle stretches</b><div class="small">15–30 seconds each.</div></span></label></div></div>
+<div class="row"><button class="secondary" id="resetWorkout">Reset checklist</button><button class="action" id="finishWorkout">Finish session</button></div>
 </section>
-
 <section id="food" class="tab">
-<div class="card section">
-<h2>Daily food guide</h2>
-<p>Use this as a flexible meal guide, not a strict prescription. Mix vegetarian and non-vegetarian choices.</p>
-<div class="grid2">
-<div><span class="small">Protein guide</span><h2>100–120 g/day</h2></div>
-<div><span class="small">Starting calorie range</span><h2>~2,400 kcal</h2></div>
-</div>
-<p class="small">Calories are a starting estimate only. Review your average weight after 2–3 weeks and adjust gradually.</p>
-</div>
-<div class="card section">
-<h3>Meal suggestions</h3>
-<div class="meal"><b>Breakfast</b>Idli/dosa + sambar + 2 eggs, or paneer/tofu with dosa. Add fruit.</div>
-<div class="meal"><b>Mid-morning</b>Plain curd or milk + a small handful of nuts; choose unsweetened options.</div>
-<div class="meal"><b>Lunch</b>Rice or chapati + dal + vegetables + fish/chicken, or beans/paneer/tofu.</div>
-<div class="meal"><b>Evening / pre-workout</b>Banana + roasted chana, or whole-grain toast with peanut butter.</div>
-<div class="meal"><b>After workout</b>Milk/curd and eggs, or a tofu/paneer/legume meal. A normal meal is fine.</div>
-<div class="meal"><b>Dinner</b>Chapati/rice + vegetables + dal and fish/chicken, or another protein-rich vegetarian option.</div>
-</div>
-<div class="card section">
-<h3>Log today's meals</h3>
-<p class="small">Tick each meal after eating. Use notes to record what you actually had.</p>
-<div id="mealChecks"></div>
-<div class="field"><label for="foodNotes">Food notes</label><textarea id="foodNotes" rows="3" placeholder="Example: breakfast - 2 dosa, sambar, 2 eggs..."></textarea></div>
-<button class="action" id="saveFood">Save food log</button><p class="small" id="foodSaved"></p>
-</div>
-<div class="notice">Health note: You previously mentioned elevated LDL cholesterol and HbA1c of 5.9%. Prioritise fish, lean chicken, pulses, vegetables, whole grains, nuts and unsaturated oils. Limit fried foods, processed meats, sugary drinks and excess butter/ghee. Please follow up with your clinician about your latest results.</div>
+<div class="card section"><h2>Daily nutrition tracker</h2><p>Select a food, enter the amount eaten in grams, and add it. Values are estimates per 100 g.</p><div class="field"><label for="foodDate">Log date</label><input type="date" id="foodDate"></div>
+<div class="nutrition-grid"><div class="nutri"><b id="totalCalories">0</b><span>Calories (kcal)</span></div><div class="nutri"><b id="totalProtein">0 g</b><span>Protein</span></div><div class="nutri"><b id="totalCarbs">0 g</b><span>Carbohydrates</span></div><div class="nutri"><b id="totalFat">0 g</b><span>Fat</span></div></div>
+<div class="row"><span class="small">Protein guide: 100 g/day</span><b id="proteinPercent">0%</b></div><div class="progress"><span id="proteinBar"></span></div></div>
+<div class="card section"><h3>Add food</h3><div class="field"><label for="foodSelect">Food item</label><select id="foodSelect"></select></div><div class="field"><label for="foodAmount">Amount eaten (grams)</label><input type="number" id="foodAmount" min="1" max="2000" value="100" inputmode="decimal"></div><button class="action" id="addFood">Add to today's log</button><p class="small" id="foodMessage" aria-live="polite"></p></div>
+<div class="card section"><div class="row"><h3>Today's food entries</h3><button class="secondary" id="clearFoodDay">Clear date</button></div><div id="foodEntries" class="small">No foods added yet.</div></div>
+<div class="card section"><h3>Add a custom food</h3><p class="small">Enter label/source values per 100 g.</p><div class="field"><label for="customFoodName">Food name</label><input type="text" id="customFoodName" placeholder="e.g. Homemade chicken curry"></div>
+<div class="grid2"><div class="field"><label for="customCalories">Calories (kcal)</label><input type="number" id="customCalories" min="0"></div><div class="field"><label for="customProtein">Protein (g)</label><input type="number" id="customProtein" min="0"></div><div class="field"><label for="customCarbs">Carbs (g)</label><input type="number" id="customCarbs" min="0"></div><div class="field"><label for="customFat">Fat (g)</label><input type="number" id="customFat" min="0"></div></div><button class="secondary" id="saveCustomFood">Save custom food</button><p class="small" id="customMessage"></p></div>
+<div class="card section"><h3>Meal suggestions</h3>
+<div class="meal"><b>7:00 AM · Quick breakfast</b>2 eggs (or egg whites) + banana, or milk + a small handful of nuts.</div>
+<div class="meal"><b>9:00 AM · Breakfast</b>Idli or dosa + sambar; add eggs, low-fat curd or tofu.</div>
+<div class="meal"><b>11:00 AM · Mid-morning</b>Plain curd or milk + fruit.</div>
+<div class="meal"><b>1:00 PM · Lunch</b>Rice/chapati + dal + vegetables + skinless chicken, beans or tofu.</div>
+<div class="meal"><b>4:30 PM · Evening</b>Banana + roasted chana, or whole-grain toast with peanut butter.</div>
+<div class="meal"><b>After workout</b>Milk/curd and eggs, or tofu/paneer/legumes.</div>
+<div class="meal"><b>Dinner</b>Chapati/rice + vegetables + dal and chicken, eggs or vegetarian protein.</div></div>
+<div class="notice">Nutrition values are estimates. Given your previously reported high LDL and HbA1c of 5.9%, favour pulses, vegetables, whole grains, nuts, unsaturated oils, skinless chicken and lower-fat dairy. Limit fried foods, processed meats, sugary drinks and excess butter/ghee. Follow up with your clinician about your cholesterol results.</div>
 </section>
-
-<section id="sleep" class="tab">
-<div class="card section"><h2>Sleep routine</h2><p>Aim for 7–9 hours of sleep. Consistent timing is more useful than chasing a perfect number.</p>
-<div class="grid2">
-<div class="field"><label for="bedtime">Target bedtime</label><input type="time" id="bedtime" value="22:30"></div>
-<div class="field"><label for="waketime">Target wake-up</label><input type="time" id="waketime" value="06:30"></div>
-</div>
-<button class="action" id="saveSleep">Save sleep schedule</button>
-<p class="small" id="sleepTargetText">Your target is 8 hours.</p>
-</div>
-<div class="card section"><h3>Daily sleep log</h3>
-<div class="grid2">
-<div class="field"><label for="sleptAt">Time you went to bed</label><input type="time" id="sleptAt"></div>
-<div class="field"><label for="wokeAt">Time you woke up</label><input type="time" id="wokeAt"></div>
-</div>
-<div class="field"><label for="sleepQuality">How was your sleep?</label><select id="sleepQuality"><option>Choose...</option><option>Good</option><option>Average</option><option>Poor</option></select></div>
-<button class="action" id="saveSleepLog">Save sleep log</button><p id="sleepSaved" class="small"></p>
-</div>
-<div class="card"><h3>Helpful evening habits</h3>
-<div class="checkline"><input type="checkbox"><span>Stop caffeine later in the day, especially if it affects sleep.</span></div>
-<div class="checkline"><input type="checkbox"><span>Keep the room dark, quiet and comfortably cool.</span></div>
-<div class="checkline"><input type="checkbox"><span>Reduce phone use during the last 30 minutes before bed.</span></div>
-<div class="checkline"><input type="checkbox"><span>Avoid a very heavy meal immediately before bed.</span></div>
-</div>
-</section>
-
-<section id="progress" class="tab">
-<div class="card section"><h2>Weight tracker</h2><p>Weigh in under similar conditions, ideally in the morning after using the toilet and before breakfast.</p>
-<div class="field"><label for="weightDate">Date</label><input type="date" id="weightDate"></div>
-<div class="field"><label for="weightValue">Weight (kg)</label><input type="number" id="weightValue" min="30" max="200" step="0.1" placeholder="e.g. 61.2"></div>
-<button class="action" id="saveWeight">Save weight</button>
-<div class="row" style="margin-top:18px"><span class="small">Latest recorded weight</span><b id="latestWeight">No entry yet</b></div>
-<div class="row"><span class="small">Progress to 70 kg</span><b id="weightProgress">0%</b></div><div class="progress"><span id="weightBar"></span></div>
-</div>
-<div class="card"><h3>Recent entries</h3><div id="weightHistory" class="small">No weights recorded yet.</div></div>
-</section>
+<section id="sleep" class="tab"><div class="card section"><h2>Sleep routine</h2><p>Aim for 7–9 hours of sleep.</p><div class="grid2"><div class="field"><label for="bedtime">Target bedtime</label><input type="time" id="bedtime" value="22:30"></div><div class="field"><label for="waketime">Target wake-up</label><input type="time" id="waketime" value="06:30"></div></div><button class="action" id="saveSleep">Save sleep schedule</button><p class="small" id="sleepTargetText"></p></div>
+<div class="card section"><h3>Daily sleep log</h3><div class="grid2"><div class="field"><label for="sleptAt">Time you went to bed</label><input type="time" id="sleptAt"></div><div class="field"><label for="wokeAt">Time you woke up</label><input type="time" id="wokeAt"></div></div><div class="field"><label for="sleepQuality">Sleep quality</label><select id="sleepQuality"><option>Choose...</option><option>Good</option><option>Average</option><option>Poor</option></select></div><button class="action" id="saveSleepLog">Save sleep log</button><p id="sleepSaved" class="small"></p></div></section>
+<section id="progress" class="tab"><div class="card section"><h2>Weight tracker</h2><p>Weigh under similar conditions, ideally in the morning before breakfast.</p><div class="field"><label for="weightDate">Date</label><input type="date" id="weightDate"></div><div class="field"><label for="weightValue">Weight (kg)</label><input type="number" id="weightValue" min="30" max="200" step="0.1" placeholder="e.g. 61.2"></div><button class="action" id="saveWeight">Save weight</button><div class="row" style="margin-top:18px"><span class="small">Latest recorded weight</span><b id="latestWeight">No entry yet</b></div><div class="row"><span class="small">Progress to 70 kg</span><b id="weightProgress">0%</b></div><div class="progress"><span id="weightBar"></span></div></div><div class="card"><h3>Recent entries</h3><div id="weightHistory" class="small">No weights recorded yet.</div></div></section>
 </main>
-<footer>Fit Journey 2027 · Your entries are stored in this browser on this device. Export/backup is not included yet.</footer>
+<footer>Fit Journey 2027 · Records stay in this browser on this device. Export/backup and cloud sync are not included yet.</footer>
 <script>
 const plans={
 0:{name:"Sunday · Recovery",tag:"Church + recovery",intro:"Keep Sunday as your morning church fast and recovery day. No gym session.",items:[]},
 1:{name:"Monday · Push",tag:"Chest / shoulders / triceps",intro:"Controlled pressing and shoulder work. No need to lift to failure.",items:[["Flat dumbbell bench press","3 sets × 8–12 reps"],["Incline dumbbell bench press","2 sets × 8–12 reps"],["Seated dumbbell shoulder press","2 sets × 8–10 reps"],["Dumbbell lateral raise","2 sets × 12–15 reps"],["Overhead dumbbell triceps extension","2 sets × 10–12 reps"]]},
-2:{name:"Tuesday · Pull",tag:"Back / biceps",intro:"Keep your back neutral and avoid swinging the weights.",items:[["Barbell bent-over row","3 sets × 8–12 reps"],["One-arm dumbbell row","2 sets × 10 each side"],["Chest-supported reverse fly","2 sets × 12–15 reps"],["Barbell or dumbbell curl","2 sets × 10–12 reps"],["Hammer curl","2 sets × 10–12 reps"]]},
-3:{name:"Wednesday · Recovery",tag:"Rest day",intro:"No weight training. Easy walking and gentle mobility are optional.",items:[]},
-4:{name:"Thursday · Legs + core",tag:"Legs / abs",intro:"No squat rack is available. Use controlled dumbbell variations and keep loads manageable.",items:[["Goblet squat","3 sets × 8–12 reps"],["Supported split squat","2 sets × 8–10 each leg"],["Dumbbell Romanian deadlift","3 sets × 8–12 reps"],["Standing calf raise","2 sets × 12–15 reps"],["Plank","2 sets × 20–40 seconds"]]},
-5:{name:"Friday · Upper body",tag:"Upper body",intro:"Moderate full upper-body session. Keep 2–3 good reps in reserve.",items:[["Incline dumbbell press","2 sets × 8–12 reps"],["Chest-supported dumbbell row","2 sets × 8–12 reps"],["Dumbbell lateral raise","2 sets × 12–15 reps"],["Dumbbell biceps curl","2 sets × 10–12 reps"],["Close-grip push-up","2 sets × 6–10 reps"]]},
-6:{name:"Saturday · Rest",tag:"Rest day",intro:"Office holiday: take a recovery day. Optional easy walk.",items:[]}
-};
-const today=new Date(), day=today.getDay(), plan=plans[day];
-document.getElementById("dayTitle").textContent=plan.name;
-document.getElementById("dayTag").textContent=plan.tag;
-document.getElementById("dayIntro").textContent=plan.intro;
-const list=document.getElementById("exerciseList");
-if(!plan.items.length) list.innerHTML='<p class="muted">No strength workout scheduled today. Recovery matters.</p>';
-else plan.items.forEach(([n,r])=>{const d=document.createElement("div");d.className="exercise";d.innerHTML=`<label><input type="checkbox" class="task"><span><b>${n}</b><div class="small">${r}</div></span></label>`;list.appendChild(d)});
-function updateWorkout(){const a=[...document.querySelectorAll("#workout .task")],done=a.filter(x=>x.checked).length;document.getElementById("workoutCount").textContent=`${done} / ${a.length}`;document.getElementById("workoutBar").style.width=(a.length?done/a.length*100:0)+"%"}
-document.querySelectorAll("#workout .task").forEach(x=>x.addEventListener("change",updateWorkout));
-document.getElementById("resetWorkout").onclick=()=>{document.querySelectorAll("#workout .task").forEach(x=>x.checked=false);updateWorkout()};
-document.getElementById("finishWorkout").onclick=()=>{alert(plan.items.length?"Session marked complete. Great work—recover and eat a balanced meal.":"Today is a recovery day. Enjoy it.");};
+2:{name:"Tuesday · Pull",tag:"Back / biceps",intro:"Keep your back neutral and avoid swinging weights.",items:[["Barbell bent-over row","3 sets × 8–12 reps"],["One-arm dumbbell row","2 sets × 10 each side"],["Chest-supported reverse fly","2 sets × 12–15 reps"],["Barbell or dumbbell curl","2 sets × 10–12 reps"],["Hammer curl","2 sets × 10–12 reps"]]},
+3:{name:"Wednesday · Recovery",tag:"Rest day",intro:"No weight training. Easy walking and mobility are optional.",items:[]},
+4:{name:"Thursday · Legs + core",tag:"Legs / abs",intro:"No squat rack is available. Use controlled dumbbell variations.",items:[["Goblet squat","3 sets × 8–12 reps"],["Supported split squat","2 sets × 8–10 each leg"],["Dumbbell Romanian deadlift","3 sets × 8–12 reps"],["Standing calf raise","2 sets × 12–15 reps"],["Plank","2 sets × 20–40 seconds"]]},
+5:{name:"Friday · Upper body",tag:"Upper body",intro:"Moderate upper-body session. Keep 2–3 good reps in reserve.",items:[["Incline dumbbell press","2 sets × 8–12 reps"],["Chest-supported dumbbell row","2 sets × 8–12 reps"],["Dumbbell lateral raise","2 sets × 12–15 reps"],["Dumbbell biceps curl","2 sets × 10–12 reps"],["Close-grip push-up","2 sets × 6–10 reps"]]},
+6:{name:"Saturday · Rest",tag:"Rest day",intro:"Office holiday: take a recovery day. Optional easy walk.",items:[]}};
+const plan=plans[new Date().getDay()];dayTitle.textContent=plan.name;dayTag.textContent=plan.tag;dayIntro.textContent=plan.intro;
+if(!plan.items.length)exerciseList.innerHTML='<p class="muted">No strength workout scheduled today. Recovery matters.</p>';else plan.items.forEach(([n,r])=>{const d=document.createElement("div");d.className="exercise";d.innerHTML=`<label><input type="checkbox" class="task"><span><b>${n}</b><div class="small">${r}</div></span></label>`;exerciseList.appendChild(d)});
+function updateWorkout(){const a=[...document.querySelectorAll("#workout .task")],done=a.filter(x=>x.checked).length;workoutCount.textContent=`${done} / ${a.length}`;workoutBar.style.width=(a.length?done/a.length*100:0)+"%"}
+document.querySelectorAll("#workout .task").forEach(x=>x.addEventListener("change",updateWorkout));resetWorkout.onclick=()=>{document.querySelectorAll("#workout .task").forEach(x=>x.checked=false);updateWorkout()};finishWorkout.onclick=()=>alert(plan.items.length?"Session marked complete. Great work—recover and eat a balanced meal.":"Today is a recovery day. Enjoy it.");
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
-const meals=["Breakfast","Mid-morning","Lunch","Evening / pre-workout","After workout","Dinner"];
-const mc=document.getElementById("mealChecks");meals.forEach(m=>{const l=document.createElement("label");l.className="checkline";l.innerHTML=`<input type="checkbox" data-meal="${m}"><span>${m}</span>`;mc.appendChild(l)});
-document.getElementById("saveFood").onclick=()=>{const v={date:new Date().toISOString().slice(0,10),checks:[...mc.querySelectorAll("input")].map(x=>x.checked),notes:document.getElementById("foodNotes").value};localStorage.setItem("fit-food-"+v.date,JSON.stringify(v));document.getElementById("foodSaved").textContent="Food log saved on this device."};
-document.getElementById("saveSleep").onclick=()=>{const b=document.getElementById("bedtime").value,w=document.getElementById("waketime").value;localStorage.setItem("fit-sleep-target",JSON.stringify({b,w}));setSleepText()};
-function hoursBetween(a,b){if(!a||!b)return null;let [ah,am]=a.split(":").map(Number),[bh,bm]=b.split(":").map(Number);let m=(bh*60+bm)-(ah*60+am);if(m<=0)m+=1440;return m/60}
-function setSleepText(){const h=hoursBetween(document.getElementById("bedtime").value,document.getElementById("waketime").value);document.getElementById("sleepTargetText").textContent=h===null?"Set your target sleep and wake times.":`Your target is ${h.toFixed(1)} hours.`}
-const savedTarget=JSON.parse(localStorage.getItem("fit-sleep-target")||"null");if(savedTarget){document.getElementById("bedtime").value=savedTarget.b;document.getElementById("waketime").value=savedTarget.w}setSleepText();
-document.getElementById("saveSleepLog").onclick=()=>{const a=document.getElementById("sleptAt").value,b=document.getElementById("wokeAt").value,h=hoursBetween(a,b);if(h===null){document.getElementById("sleepSaved").textContent="Enter both times first.";return}const v={date:new Date().toISOString().slice(0,10),hours:h,quality:document.getElementById("sleepQuality").value};localStorage.setItem("fit-sleep-log-"+v.date,JSON.stringify(v));document.getElementById("sleepSaved").textContent=`Saved: ${h.toFixed(1)} hours (${v.quality}).`};
-document.getElementById("weightDate").value=new Date().toISOString().slice(0,10);
-function renderWeights(){const entries=JSON.parse(localStorage.getItem("fit-weights")||"[]").sort((a,b)=>b.date.localeCompare(a.date));const latest=entries[0];document.getElementById("latestWeight").textContent=latest?latest.kg.toFixed(1)+" kg":"No entry yet";const pct=latest?Math.max(0,Math.min(100,(latest.kg-61)/9*100)):0;document.getElementById("weightProgress").textContent=Math.round(pct)+"%";document.getElementById("weightBar").style.width=pct+"%";document.getElementById("weightHistory").innerHTML=entries.length?entries.slice(0,12).map(e=>`${e.date}: <b>${e.kg.toFixed(1)} kg</b>`).join("<br>"):"No weights recorded yet."}
-document.getElementById("saveWeight").onclick=()=>{const date=document.getElementById("weightDate").value,kg=Number(document.getElementById("weightValue").value);if(!date||!kg||kg<30||kg>200){alert("Enter a valid date and weight.");return}const a=JSON.parse(localStorage.getItem("fit-weights")||"[]").filter(e=>e.date!==date);a.push({date,kg});localStorage.setItem("fit-weights",JSON.stringify(a));renderWeights();document.getElementById("weightValue").value=""};renderWeights();updateWorkout();
+const foodDB=[
+["Boiled whole egg",155,12.6,1.1,10.6],["Boiled egg white",52,10.9,0.7,0.2],["Chicken breast, cooked skinless",165,31,0,3.6],["Toned milk",58,3.1,4.8,3],["Plain low-fat curd",63,5.3,7,1.6],["Paneer",265,18.3,1.2,20.8],["Tofu",76,8.1,1.9,4.8],["Cooked white rice",130,2.7,28.2,0.3],["Idli",58,2,12,0.4],["Plain dosa",168,4,27,4],["Sambar",60,3,8,1.5],["Cooked dal",116,9,20,0.4],["Cooked chickpeas",164,8.9,27.4,2.6],["Roasted chana",369,22,58,5.5],["Banana",89,1.1,22.8,0.3],["Oats, dry",389,16.9,66.3,6.9],["Almonds",579,21.2,21.6,49.9],["Whole-wheat chapati",297,9,46,7.5],["Cooked soy chunks",170,26,16,0.5],["Apple",52,0.3,13.8,0.2],["Peanut butter",588,25,20,50]];
+const foodDate=document.getElementById("foodDate"),foodSelect=document.getElementById("foodSelect");foodDate.value=new Date().toISOString().slice(0,10);
+function customFoods(){return JSON.parse(localStorage.getItem("fit-custom-foods")||"[]")}function foods(){return [...foodDB,...customFoods()]}
+function fillFoods(){foodSelect.innerHTML="";foods().forEach((f,i)=>{const o=document.createElement("option");o.value=i;o.textContent=f[0];foodSelect.appendChild(o)})}
+function foodKey(){return "fit-nutrition-"+foodDate.value}function dayFoods(){return JSON.parse(localStorage.getItem(foodKey())||"[]")}function saveDayFoods(a){localStorage.setItem(foodKey(),JSON.stringify(a))}function round(n){return Math.round(n*10)/10}
+function renderFood(){const entries=dayFoods(),t={cal:0,p:0,c:0,f:0};entries.forEach(e=>{t.cal+=e.cal;t.p+=e.p;t.c+=e.c;t.f+=e.f});totalCalories.textContent=Math.round(t.cal);totalProtein.textContent=round(t.p)+" g";totalCarbs.textContent=round(t.c)+" g";totalFat.textContent=round(t.f)+" g";const pct=Math.min(100,t.p);proteinPercent.textContent=Math.round(pct)+"%";proteinBar.style.width=pct+"%";foodEntries.innerHTML="";if(!entries.length){foodEntries.textContent="No foods added yet.";return}entries.forEach((e,i)=>{const d=document.createElement("div");d.className="food-entry";const info=document.createElement("div");info.innerHTML=`<b>${e.name}</b><br>${e.grams} g · ${Math.round(e.cal)} kcal · P ${round(e.p)} g · C ${round(e.c)} g · F ${round(e.f)} g`;const del=document.createElement("button");del.className="secondary";del.textContent="Remove";del.onclick=()=>{const a=dayFoods();a.splice(i,1);saveDayFoods(a);renderFood()};d.append(info,del);foodEntries.appendChild(d)})}
+addFood.onclick=()=>{const f=foods()[Number(foodSelect.value)],g=Number(foodAmount.value);if(!f||!Number.isFinite(g)||g<=0||g>2000){foodMessage.textContent="Enter an amount between 1 and 2000 g.";return}const x=g/100,a=dayFoods();a.push({name:f[0],grams:g,cal:f[1]*x,p:f[2]*x,c:f[3]*x,f:f[4]*x});saveDayFoods(a);renderFood();foodMessage.textContent="Food added. Daily totals updated."};
+foodDate.onchange=renderFood;clearFoodDay.onclick=()=>{if(confirm("Delete all food entries for this date?")){localStorage.removeItem(foodKey());renderFood()}};
+saveCustomFood.onclick=()=>{const name=customFoodName.value.trim(),v=[Number(customCalories.value),Number(customProtein.value),Number(customCarbs.value),Number(customFat.value)];if(!name||v.some(x=>!Number.isFinite(x)||x<0)||v[0]>900||v.slice(1).some(x=>x>100)){customMessage.textContent="Enter a name and valid nutrition values per 100 g.";return}const a=customFoods();a.push([name,...v]);localStorage.setItem("fit-custom-foods",JSON.stringify(a));fillFoods();customMessage.textContent="Custom food saved on this device.";["customFoodName","customCalories","customProtein","customCarbs","customFat"].forEach(id=>document.getElementById(id).value="")};
+fillFoods();renderFood();
+function hoursBetween(a,b){if(!a||!b)return null;const [ah,am]=a.split(":").map(Number),[bh,bm]=b.split(":").map(Number);let m=bh*60+bm-(ah*60+am);if(m<=0)m+=1440;return m/60}
+function setSleepText(){const h=hoursBetween(bedtime.value,waketime.value);sleepTargetText.textContent=h===null?"Set your target times.":`Your target is ${h.toFixed(1)} hours.`}
+const savedTarget=JSON.parse(localStorage.getItem("fit-sleep-target")||"null");if(savedTarget){bedtime.value=savedTarget.b;waketime.value=savedTarget.w}setSleepText();
+saveSleep.onclick=()=>{localStorage.setItem("fit-sleep-target",JSON.stringify({b:bedtime.value,w:waketime.value}));setSleepText()};
+saveSleepLog.onclick=()=>{const h=hoursBetween(sleptAt.value,wokeAt.value);if(h===null){sleepSaved.textContent="Enter both times first.";return}const v={date:new Date().toISOString().slice(0,10),hours:h,quality:sleepQuality.value};localStorage.setItem("fit-sleep-log-"+v.date,JSON.stringify(v));sleepSaved.textContent=`Saved: ${h.toFixed(1)} hours (${v.quality}).`};
+weightDate.value=new Date().toISOString().slice(0,10);
+function renderWeights(){const a=JSON.parse(localStorage.getItem("fit-weights")||"[]").sort((x,y)=>y.date.localeCompare(x.date)),last=a[0];latestWeight.textContent=last?last.kg.toFixed(1)+" kg":"No entry yet";const pct=last?Math.max(0,Math.min(100,(last.kg-61)/9*100)):0;weightProgress.textContent=Math.round(pct)+"%";weightBar.style.width=pct+"%";weightHistory.innerHTML=a.length?a.slice(0,12).map(e=>`${e.date}: <b>${e.kg.toFixed(1)} kg</b>`).join("<br>"):"No weights recorded yet."}
+saveWeight.onclick=()=>{const date=weightDate.value,kg=Number(weightValue.value);if(!date||!kg||kg<30||kg>200){alert("Enter a valid date and weight.");return}const a=JSON.parse(localStorage.getItem("fit-weights")||"[]").filter(e=>e.date!==date);a.push({date,kg});localStorage.setItem("fit-weights",JSON.stringify(a));renderWeights();weightValue.value=""};renderWeights();updateWorkout();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body></html>
