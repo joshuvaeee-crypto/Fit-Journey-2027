@@ -1,4 +1,4 @@
-const CACHE = "fit-journey-2027-v2";
+const CACHE = "fit-journey-2027-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
