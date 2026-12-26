@@ -47,7 +47,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(m
 <div class="card section"><h2>Daily nutrition tracker</h2><p>Select a food, enter the amount eaten in grams, and add it. Values are estimates per 100 g.</p><div class="field"><label for="foodDate">Log date</label><input type="date" id="foodDate"></div>
 <div class="nutrition-grid"><div class="nutri"><b id="totalCalories">0</b><span>Calories (kcal)</span></div><div class="nutri"><b id="totalProtein">0 g</b><span>Protein</span></div><div class="nutri"><b id="totalCarbs">0 g</b><span>Carbohydrates</span></div><div class="nutri"><b id="totalFat">0 g</b><span>Fat</span></div></div>
 <div class="row"><span class="small">Protein guide: 100 g/day</span><b id="proteinPercent">0%</b></div><div class="progress"><span id="proteinBar"></span></div></div>
-<div class="card section"><h3>Add food</h3><div class="field"><label for="foodSelect">Food item</label><select id="foodSelect"></select></div><div class="field"><label for="foodAmount">Amount eaten (grams)</label><input type="number" id="foodAmount" min="1" max="2000" value="100" inputmode="decimal"></div><button class="action" id="addFood">Add to today's log</button><p class="small" id="foodMessage" aria-live="polite"></p></div>
+<div class="card section"><h3>Add food</h3><div class="field"><label for="foodSelect">Food item</label><select id="foodSelect"></select></div><div class="field">
+<label for="foodAmount" id="foodAmountLabel">Quantity (grams)</label>
+<input type="number" id="foodAmount" min="0.1" max="2000" step="0.1" value="100" inputmode="decimal">
+<p class="small" id="foodServingHint">Enter the quantity consumed.</p>
+</div><button class="action" id="addFood">Add to today's log</button><p class="small" id="foodMessage" aria-live="polite"></p></div>
 <div class="card section"><div class="row"><h3>Today's food entries</h3><button class="secondary" id="clearFoodDay">Clear date</button></div><div id="foodEntries" class="small">No foods added yet.</div></div>
 <div class="card section"><h3>Add a custom food</h3><p class="small">Enter label/source values per 100 g.</p><div class="field"><label for="customFoodName">Food name</label><input type="text" id="customFoodName" placeholder="e.g. Homemade chicken curry"></div>
 <div class="grid2"><div class="field"><label for="customCalories">Calories (kcal)</label><input type="number" id="customCalories" min="0"></div><div class="field"><label for="customProtein">Protein (g)</label><input type="number" id="customProtein" min="0"></div><div class="field"><label for="customCarbs">Carbs (g)</label><input type="number" id="customCarbs" min="0"></div><div class="field"><label for="customFat">Fat (g)</label><input type="number" id="customFat" min="0"></div></div><button class="secondary" id="saveCustomFood">Save custom food</button><p class="small" id="customMessage"></p></div>
@@ -81,13 +85,78 @@ function updateWorkout(){const a=[...document.querySelectorAll("#workout .task")
 document.querySelectorAll("#workout .task").forEach(x=>x.addEventListener("change",updateWorkout));resetWorkout.onclick=()=>{document.querySelectorAll("#workout .task").forEach(x=>x.checked=false);updateWorkout()};finishWorkout.onclick=()=>alert(plan.items.length?"Session marked complete. Great work—recover and eat a balanced meal.":"Today is a recovery day. Enjoy it.");
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
 const foodDB=[
-["Boiled whole egg",155,12.6,1.1,10.6],["Boiled egg white",52,10.9,0.7,0.2],["Chicken breast, cooked skinless",165,31,0,3.6],["Toned milk",58,3.1,4.8,3],["Plain low-fat curd",63,5.3,7,1.6],["Paneer",265,18.3,1.2,20.8],["Tofu",76,8.1,1.9,4.8],["Cooked white rice",130,2.7,28.2,0.3],["Idli",58,2,12,0.4],["Plain dosa",168,4,27,4],["Sambar",60,3,8,1.5],["Cooked dal",116,9,20,0.4],["Cooked chickpeas",164,8.9,27.4,2.6],["Roasted chana",369,22,58,5.5],["Banana",89,1.1,22.8,0.3],["Oats, dry",389,16.9,66.3,6.9],["Almonds",579,21.2,21.6,49.9],["Whole-wheat chapati",297,9,46,7.5],["Cooked soy chunks",170,26,16,0.5],["Apple",52,0.3,13.8,0.2],["Peanut butter",588,25,20,50]];
+["Boiled whole egg",155,12.6,1.1,10.6],["Boiled egg white",52,10.9,0.7,0.2],["Chicken breast, cooked skinless",165,31,0,3.6],["Toned milk",58,3.1,4.8,3],["Plain low-fat curd",63,5.3,7,1.6],["Paneer",265,18.3,1.2,20.8],["Tofu",76,8.1,1.9,4.8],["Cooked white rice",130,2.7,28.2,0.3],["Idli",58,2,12,0.4],["Plain dosa",168,4,27,4],["Sambar",60,3,8,1.5],["Cooked dal",116,9,20,0.4],["Cooked chickpeas",164,8.9,27.4,2.6],["Roasted chana",369,22,58,5.5],["Banana",89,1.1,22.8,0.3],["Oats, dry",389,16.9,66.3,6.9],["Almonds",579,21.2,21.6,49.9],["Whole-wheat chapati",297,9,46,7.5],["Cooked soy chunks",170,26,16,0.5],["Apple",52,0.3,13.8,0.2],["Peanut butter",588,25,20,50]];const servingInfo = {
+  "Boiled whole egg": {unit:"eggs", grams:50},
+  "Boiled egg white": {unit:"egg whites", grams:33},
+  "Banana": {unit:"bananas", grams:118},
+  "Idli": {unit:"idlis", grams:40},
+  "Plain dosa": {unit:"dosas", grams:100},
+  "Whole-wheat chapati": {unit:"chapatis", grams:40},
+  "Almonds": {unit:"almonds", grams:1.2},
+  "Toned milk": {unit:"ml", grams:1}
+};
 const foodDate=document.getElementById("foodDate"),foodSelect=document.getElementById("foodSelect");foodDate.value=new Date().toISOString().slice(0,10);
 function customFoods(){return JSON.parse(localStorage.getItem("fit-custom-foods")||"[]")}function foods(){return [...foodDB,...customFoods()]}
-function fillFoods(){foodSelect.innerHTML="";foods().forEach((f,i)=>{const o=document.createElement("option");o.value=i;o.textContent=f[0];foodSelect.appendChild(o)})}
+function fillFoods(){
+  foodSelect.innerHTML="";
+  foods().forEach((f,i)=>{
+    const o=document.createElement("option");
+    o.value=i;
+    o.textContent=f[0];
+    foodSelect.appendChild(o);
+  });
+  updateFoodUnit();
+}
+
+function updateFoodUnit(){
+  const f=foods()[Number(foodSelect.value)];
+  if(!f)return;
+  const info=servingInfo[f[0]];
+  foodAmountLabel.textContent=info?"Quantity ("+info.unit+")":"Quantity (grams)";
+  foodAmount.value=info?1:100;
+  foodServingHint.textContent=info
+    ?"1 "+info.unit+" ≈ "+info.grams+" g"
+    :"Enter the amount in grams.";
+}
+
+foodSelect.addEventListener("change",updateFoodUnit);
 function foodKey(){return "fit-nutrition-"+foodDate.value}function dayFoods(){return JSON.parse(localStorage.getItem(foodKey())||"[]")}function saveDayFoods(a){localStorage.setItem(foodKey(),JSON.stringify(a))}function round(n){return Math.round(n*10)/10}
-function renderFood(){const entries=dayFoods(),t={cal:0,p:0,c:0,f:0};entries.forEach(e=>{t.cal+=e.cal;t.p+=e.p;t.c+=e.c;t.f+=e.f});totalCalories.textContent=Math.round(t.cal);totalProtein.textContent=round(t.p)+" g";totalCarbs.textContent=round(t.c)+" g";totalFat.textContent=round(t.f)+" g";const pct=Math.min(100,t.p);proteinPercent.textContent=Math.round(pct)+"%";proteinBar.style.width=pct+"%";foodEntries.innerHTML="";if(!entries.length){foodEntries.textContent="No foods added yet.";return}entries.forEach((e,i)=>{const d=document.createElement("div");d.className="food-entry";const info=document.createElement("div");info.innerHTML=`<b>${e.name}</b><br>${e.grams} g · ${Math.round(e.cal)} kcal · P ${round(e.p)} g · C ${round(e.c)} g · F ${round(e.f)} g`;const del=document.createElement("button");del.className="secondary";del.textContent="Remove";del.onclick=()=>{const a=dayFoods();a.splice(i,1);saveDayFoods(a);renderFood()};d.append(info,del);foodEntries.appendChild(d)})}
-addFood.onclick=()=>{const f=foods()[Number(foodSelect.value)],g=Number(foodAmount.value);if(!f||!Number.isFinite(g)||g<=0||g>2000){foodMessage.textContent="Enter an amount between 1 and 2000 g.";return}const x=g/100,a=dayFoods();a.push({name:f[0],grams:g,cal:f[1]*x,p:f[2]*x,c:f[3]*x,f:f[4]*x});saveDayFoods(a);renderFood();foodMessage.textContent="Food added. Daily totals updated."};
+function renderFood(){const entries=dayFoods(),t={cal:0,p:0,c:0,f:0};entries.forEach(e=>{t.cal+=e.cal;t.p+=e.p;t.c+=e.c;t.f+=e.f});totalCalories.textContent=Math.round(t.cal);totalProtein.textContent=round(t.p)+" g";totalCarbs.textContent=round(t.c)+" g";totalFat.textContent=round(t.f)+" g";const pct=Math.min(100,t.p);proteinPercent.textContent=Math.round(pct)+"%";proteinBar.style.width=pct+"%";foodEntries.innerHTML="";if(!entries.length){foodEntries.textContent="No foods added yet.";return}entries.forEach((e,i)=>{const d=document.createElement("div");d.className="food-entry";const info=document.createElement("div");const serving=e.quantity!==undefined?`${e.quantity} ${e.unit}`:`${e.grams} g`;
+info.innerHTML=`<b>${e.name}</b><br>${serving} · ${Math.round(e.cal)} kcal · P ${round(e.p)} g · C ${round(e.c)} g · F ${round(e.f)} g`;const del=document.createElement("button");del.className="secondary";del.textContent="Remove";del.onclick=()=>{const a=dayFoods();a.splice(i,1);saveDayFoods(a);renderFood()};d.append(info,del);foodEntries.appendChild(d)})}
+addFood.onclick=()=>{
+  const f=foods()[Number(foodSelect.value)];
+  const quantity=Number(foodAmount.value);
+  const info=f?servingInfo[f[0]]:null;
+
+  if(!f||!Number.isFinite(quantity)||quantity<=0){
+    foodMessage.textContent="Enter a valid quantity.";
+    return;
+  }
+
+  const grams=info?quantity*info.grams:quantity;
+  if(grams>2000){
+    foodMessage.textContent="Quantity is too large.";
+    return;
+  }
+
+  const x=grams/100;
+  const a=dayFoods();
+
+  a.push({
+    name:f[0],
+    grams:grams,
+    quantity:quantity,
+    unit:info?info.unit:"g",
+    cal:f[1]*x,
+    p:f[2]*x,
+    c:f[3]*x,
+    f:f[4]*x
+  });
+
+  saveDayFoods(a);
+  renderFood();
+  foodMessage.textContent="Food added. Daily totals updated.";
+};
 foodDate.onchange=renderFood;clearFoodDay.onclick=()=>{if(confirm("Delete all food entries for this date?")){localStorage.removeItem(foodKey());renderFood()}};
 saveCustomFood.onclick=()=>{const name=customFoodName.value.trim(),v=[Number(customCalories.value),Number(customProtein.value),Number(customCarbs.value),Number(customFat.value)];if(!name||v.some(x=>!Number.isFinite(x)||x<0)||v[0]>900||v.slice(1).some(x=>x>100)){customMessage.textContent="Enter a name and valid nutrition values per 100 g.";return}const a=customFoods();a.push([name,...v]);localStorage.setItem("fit-custom-foods",JSON.stringify(a));fillFoods();customMessage.textContent="Custom food saved on this device.";["customFoodName","customCalories","customProtein","customCarbs","customFat"].forEach(id=>document.getElementById(id).value="")};
 fillFoods();renderFood();
