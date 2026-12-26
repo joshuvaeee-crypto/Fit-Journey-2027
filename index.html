@@ -45,7 +45,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(m
 </section>
 <section id="food" class="tab">
 <div class="card section"><h2>Daily nutrition tracker</h2><p>Select a food, enter the amount eaten in grams, and add it. Values are estimates per 100 g.</p><div class="field"><label for="foodDate">Log date</label><input type="date" id="foodDate"></div>
-<div class="nutrition-grid"><div class="nutri"><b id="totalCalories">0</b><span>Calories (kcal)</span></div><div class="nutri"><b id="totalProtein">0 g</b><span>Protein</span></div><div class="nutri"><b id="totalCarbs">0 g</b><span>Carbohydrates</span></div><div class="nutri"><b id="totalFat">0 g</b><span>Fat</span></div></div>
+<div class="nutrition-grid">
+<div class="nutri"><b id="totalCalories">0</b><span>Calories (kcal)</span></div>
+<div class="nutri"><b id="totalProtein">0 g</b><span>Protein</span></div>
+<div class="nutri"><b id="totalCarbs">0 g</b><span>Carbohydrates</span></div>
+<div class="nutri"><b id="totalFat">0 g</b><span>Fat</span></div>
+<div class="nutri"><b id="totalFibre">0 g</b><span>Fibre</span></div>
+</div>
 <div class="row"><span class="small">Protein guide: 100 g/day</span><b id="proteinPercent">0%</b></div><div class="progress"><span id="proteinBar"></span></div></div>
 <div class="card section"><h3>Add food</h3><div class="field"><label for="foodSelect">Food item</label><select id="foodSelect"></select></div><div class="field">
 <label for="foodAmount" id="foodAmountLabel">Quantity (grams)</label>
@@ -94,6 +100,28 @@ const foodDB=[
   "Whole-wheat chapati": {unit:"chapatis", grams:40},
   "Almonds": {unit:"almonds", grams:1.2},
   "Toned milk": {unit:"ml", grams:1}
+};const fibreDB = {
+  "Boiled whole egg":0,
+  "Boiled egg white":0,
+  "Chicken breast, cooked skinless":0,
+  "Toned milk":0,
+  "Plain low-fat curd":0,
+  "Paneer":0,
+  "Tofu":0.3,
+  "Cooked white rice":0.4,
+  "Idli":0.5,
+  "Plain dosa":1,
+  "Sambar":2.5,
+  "Cooked dal":7.9,
+  "Cooked chickpeas":7.6,
+  "Roasted chana":10.8,
+  "Banana":2.6,
+  "Oats, dry":10.6,
+  "Almonds":12.5,
+  "Whole-wheat chapati":7.6,
+  "Cooked soy chunks":4,
+  "Apple":2.4,
+  "Peanut butter":6
 };
 const foodDate=document.getElementById("foodDate"),foodSelect=document.getElementById("foodSelect");foodDate.value=new Date().toISOString().slice(0,10);
 function customFoods(){return JSON.parse(localStorage.getItem("fit-custom-foods")||"[]")}function foods(){return [...foodDB,...customFoods()]}
@@ -121,8 +149,55 @@ function updateFoodUnit(){
 
 foodSelect.addEventListener("change",updateFoodUnit);
 function foodKey(){return "fit-nutrition-"+foodDate.value}function dayFoods(){return JSON.parse(localStorage.getItem(foodKey())||"[]")}function saveDayFoods(a){localStorage.setItem(foodKey(),JSON.stringify(a))}function round(n){return Math.round(n*10)/10}
-function renderFood(){const entries=dayFoods(),t={cal:0,p:0,c:0,f:0};entries.forEach(e=>{t.cal+=e.cal;t.p+=e.p;t.c+=e.c;t.f+=e.f});totalCalories.textContent=Math.round(t.cal);totalProtein.textContent=round(t.p)+" g";totalCarbs.textContent=round(t.c)+" g";totalFat.textContent=round(t.f)+" g";const pct=Math.min(100,t.p);proteinPercent.textContent=Math.round(pct)+"%";proteinBar.style.width=pct+"%";foodEntries.innerHTML="";if(!entries.length){foodEntries.textContent="No foods added yet.";return}entries.forEach((e,i)=>{const d=document.createElement("div");d.className="food-entry";const info=document.createElement("div");const serving=e.quantity!==undefined?`${e.quantity} ${e.unit}`:`${e.grams} g`;
-info.innerHTML=`<b>${e.name}</b><br>${serving} · ${Math.round(e.cal)} kcal · P ${round(e.p)} g · C ${round(e.c)} g · F ${round(e.f)} g`;const del=document.createElement("button");del.className="secondary";del.textContent="Remove";del.onclick=()=>{const a=dayFoods();a.splice(i,1);saveDayFoods(a);renderFood()};d.append(info,del);foodEntries.appendChild(d)})}
+function renderFood(){
+  const entries=dayFoods(),t={cal:0,p:0,c:0,f:0,fibre:0};
+
+  entries.forEach(e=>{
+    t.cal+=e.cal;
+    t.p+=e.p;
+    t.c+=e.c;
+    t.f+=e.f;
+    t.fibre+=e.fibre||0;
+  });
+
+  totalCalories.textContent=Math.round(t.cal);
+  totalProtein.textContent=round(t.p)+" g";
+  totalCarbs.textContent=round(t.c)+" g";
+  totalFat.textContent=round(t.f)+" g";
+  totalFibre.textContent=round(t.fibre)+" g";
+
+  const pct=Math.min(100,t.p);
+  proteinPercent.textContent=Math.round(pct)+"%";
+  proteinBar.style.width=pct+"%";
+
+  foodEntries.innerHTML="";
+  if(!entries.length){
+    foodEntries.textContent="No foods added yet.";
+    return;
+  }
+
+  entries.forEach((e,i)=>{
+    const d=document.createElement("div");
+    d.className="food-entry";
+    const info=document.createElement("div");
+    const serving=e.quantity!==undefined?`${e.quantity} ${e.unit}`:`${e.grams} g`;
+
+    info.innerHTML=`<b>${e.name}</b><br>${serving} · ${Math.round(e.cal)} kcal · P ${round(e.p)} g · C ${round(e.c)} g · F ${round(e.f)} g · Fibre ${round(e.fibre||0)} g`;
+
+    const del=document.createElement("button");
+    del.className="secondary";
+    del.textContent="Remove";
+    del.onclick=()=>{
+      const a=dayFoods();
+      a.splice(i,1);
+      saveDayFoods(a);
+      renderFood();
+    };
+
+    d.append(info,del);
+    foodEntries.appendChild(d);
+  });
+}
 addFood.onclick=()=>{
   const f=foods()[Number(foodSelect.value)];
   const quantity=Number(foodAmount.value);
