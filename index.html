@@ -225,7 +225,8 @@ addFood.onclick=()=>{
     cal:f[1]*x,
     p:f[2]*x,
     c:f[3]*x,
-    f:f[4]*x
+    f:f[4]*x,
+    fibre:(fibreDB[f[0]]||0)*x
   });
 
   saveDayFoods(a);
